@@ -1,18 +1,18 @@
 stages:
-  # - build
+  - build
   - deploy
 
-# build:
-#   stage: build
-#   only:
-#     - merge_requests
-#   image: node
-#   script:
-#     - npm install # Install dependencies (replace with yarn install if you use yarn)
-#     - npm run build # Build the Next.js app
-#   artifacts:
-#     paths:
-#       - .next/ # Include built Next.js artifacts
+build:
+  stage: build
+  only:
+    - merge_requests
+  image: node
+  script:
+    - npm install # Install dependencies (replace with yarn install if you use yarn)
+    - npm run build # Build the Next.js app
+  artifacts:
+    paths:
+      - .next/ # Include built Next.js artifacts
 deploy:
   stage: deploy
   only:
@@ -21,12 +21,9 @@ deploy:
   services:
     - docker:20.10.16-dind
   before_script:
-    # - docker login -u $CI_REGISTRY_USERNAME -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    # - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USERNAME" --password-stdin
     - docker login --username $CI_REGISTRY_USER --password $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - docker build -t $CI_REGISTRY_IMAGE:develop . # Build Docker image
-    # - docker login -u $CI_REGISTRY_USERNAME -p $CI_REGISTRY_PASSWORD $CI_REGISTRY # Login to GitLab container registry
     - docker push $CI_REGISTRY_IMAGE:develop # Push image to registry
 
   environment:
