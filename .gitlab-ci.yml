@@ -17,6 +17,9 @@ deploy:
   stage: deploy
   only:
     - merge_requests # Replace with your default branch name (e.g., develop)
+  image: docker:20.10.16
+  services:
+    - docker:20.10.16-dind
   script:
     - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_BRANCH . # Build Docker image
     - docker login -u $CI_REGISTRY_USERNAME -p $CI_REGISTRY_PASSWORD $CI_REGISTRY # Login to GitLab container registry
