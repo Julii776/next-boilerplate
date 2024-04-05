@@ -24,7 +24,3 @@ deploy:
 
   environment:
     name: production # Optional: Name the environment for better visualization
-
-  cache:
-    paths:
-      - node_modules/ # Cache dependencies to speed up builds
