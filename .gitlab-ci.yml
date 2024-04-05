@@ -6,6 +6,7 @@ build:
   stage: build
   only:
     - merge_requests
+  image: node
   script:
     - npm install # Install dependencies (replace with yarn install if you use yarn)
     - npm run build # Build the Next.js app
