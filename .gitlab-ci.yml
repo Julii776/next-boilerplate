@@ -23,8 +23,9 @@ deploy:
   before_script:
     - docker login --username $CI_REGISTRY_USER --password $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker build -t $CI_REGISTRY_IMAGE:develop . # Build Docker image
-    - docker push $CI_REGISTRY_IMAGE:develop # Push image to registry
+    - docker buildx build --platform linux/arm64/v8 -t $CI_REGISTRY_IMAGE:production .
+    # - docker build -t $CI_REGISTRY_IMAGE:develop . # Build Docker image
+    - docker push $CI_REGISTRY_IMAGE:production # Push image to registry
 
   environment:
     name: production # Optional: Name the environment for better visualization
