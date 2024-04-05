@@ -14,4 +14,3 @@ logs/
 
 # Next.js specific (usually not needed in production image)
 .next/
-public/
