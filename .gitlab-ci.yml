@@ -1,15 +1,28 @@
-build-job:
-  image: node
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  only: merge_requests
   script:
-    - npm install
-    - npm run build
+    - npm install # Install dependencies (replace with yarn install if you use yarn)
+    - npm run build # Build the Next.js app
   artifacts:
     paths:
-      - ".next/"
-pages:
-  stage: deploy # Set this new job to run in the `deploy` stage
+      - .next/ # Include built Next.js artifacts
+deploy:
+  stage: deploy
+  only:
+    - main # Replace with your default branch name (e.g., develop)
   script:
-    - mv .next/ public/
-  artifacts:
+    - docker login -u $CI_REGISTRY_USERNAME -p $CI_REGISTRY_PASSWORD $CI_REGISTRY # Login to GitLab container registry
+    - docker build -t $CI_REGISTRY_IMAGE:production . # Build Docker image
+    - docker push $CI_REGISTRY_IMAGE:production # Push image to registry
+
+  environment:
+    name: production # Optional: Name the environment for better visualization
+
+  cache:
     paths:
-      - "public/"
+      - node_modules/ # Cache dependencies to speed up builds
