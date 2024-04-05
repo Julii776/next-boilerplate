@@ -6,3 +6,10 @@ build-job:
   artifacts:
     paths:
       - ".next/"
+pages:
+  stage: deploy # Set this new job to run in the `deploy` stage
+  script:
+    - mv .next/ public/
+  artifacts:
+    paths:
+      - "public/"
