@@ -16,11 +16,11 @@ build:
 deploy:
   stage: deploy
   only:
-    - main # Replace with your default branch name (e.g., develop)
+    - merge_requests # Replace with your default branch name (e.g., develop)
   script:
     - docker login -u $CI_REGISTRY_USERNAME -p $CI_REGISTRY_PASSWORD $CI_REGISTRY # Login to GitLab container registry
-    - docker build -t $CI_REGISTRY_IMAGE:production . # Build Docker image
-    - docker push $CI_REGISTRY_IMAGE:production # Push image to registry
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_BRANCH . # Build Docker image
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_BRANCH # Push image to registry
 
   environment:
     name: production # Optional: Name the environment for better visualization
