@@ -21,9 +21,10 @@ deploy:
   services:
     - docker:20.10.16-dind
   script:
-    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_BRANCH # Build Docker image
+    - echo "This job deploys something from the $CI_COMMIT_BRANCH branch."
+    - docker build -t $CI_REGISTRY_IMAGE:develop . # Build Docker image
     - docker login -u $CI_REGISTRY_USERNAME -p $CI_REGISTRY_PASSWORD $CI_REGISTRY # Login to GitLab container registry
-    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_BRANCH # Push image to registry
+    - docker push $CI_REGISTRY_IMAGE:develop # Push image to registry
 
   environment:
     name: production # Optional: Name the environment for better visualization
