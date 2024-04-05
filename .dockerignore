@@ -1,0 +1,17 @@
+# Git files
+.git/
+.gitignore
+
+# Development tools and configurations
+.vscode/
+node_modules/
+npm_modules/
+.env
+
+# Logs and temporary files
+logs/
+.tmp/
+
+# Next.js specific (usually not needed in production image)
+.next/
+public/
