@@ -1,19 +1,25 @@
-FROM node:20-alpine
+FROM node:20-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json (or yarn.lock)
 COPY package*.json ./
-
-# Install dependencies
 RUN npm install
-
-# Copy the rest of the project files
 COPY . .
+RUN npm run build
 
-# Expose port for Next.js development server
+# Stage 2: Create final image (copy only production build)
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy only production build and node_modules
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/public ./public
+
+# Expose port for Next.js server
 EXPOSE 3000
 
-# Start the development server
-CMD ["npm", "run", "dev"]
+# Start the Next.js server (production mode)
+CMD [ "npm", "start" ]
