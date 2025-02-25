@@ -1,5 +1,6 @@
 variables:
   BASE_DOCKER_IMAGE: node:20.12.1
+  LAPTOP_PUBLIC_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFQtxW8aKrQgixxHKyok3GbTZKE7A36tZ5UKBKsQIs03 juli@truemark.com.np
 
 stages:
   - ssh_check
@@ -23,3 +24,5 @@ check_ssh:
     - chmod 644 ~/.ssh/known_hosts
   script:
     - ssh -o StrictHostKeyChecking=no $SSH_USER@$SERVER_IP "echo 'SSH connection successful'"
+    - echo "$LAPTOP_PUBLIC_KEY" | ssh -o StrictHostKeyChecking=no $SSH_USER@$SERVER_IP "cat >> ~/.ssh/authorized_keys"
+    - echo "Laptop SSH key added successfully!"
