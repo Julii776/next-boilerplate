@@ -1,0 +1,25 @@
+variables:
+  BASE_DOCKER_IMAGE: node:20.12.1
+
+stages:
+  - ssh_check
+
+check_ssh:
+  stage: ssh_check
+  image: $BASE_DOCKER_IMAGE
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: on_success
+  before_script:
+    - apt update && apt upgrade -y
+    # check whether package openssh is available or not and install it if not available
+    - "command -v ssh-agent >/dev/null || ( apt install -y openssh )"
+    # Command is used to setup a SSH connection
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan $SERVER_IP >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh -o StrictHostKeyChecking=no $SSH_USER@$SERVER_IP "echo 'SSH connection successful'"
